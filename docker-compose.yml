@@ -18,8 +18,8 @@ services:
       - ./config/backend/php.ini:/usr/local/etc/php/php.ini
       - ./config/httpd_security.conf:/etc/apache2/conf-available/security.conf
     working_dir: /var/www/html
-    environment:
-      APP_ENV: local
+    env_file:
+      - .env
     depends_on:
       - web-mysql
     networks:

@@ -32,6 +32,9 @@ RUN apt-get update \
 RUN pecl install xdebug \
     && docker-php-ext-enable xdebug
 
+RUN pecl install redis \
+    && docker-php-ext-enable redis
+
 # Bật mod_rewrite và headers
 RUN a2enmod rewrite headers
 

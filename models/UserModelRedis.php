@@ -11,8 +11,11 @@ class UserModelRedis extends BaseModel {
             throw new Exception('Redis extension is not installed or enabled in PHP.');
         }
         $this->redis = new Redis();
-        $this->redis->connect('127.0.0.1', 6379);
-        $this->redis->auth('mypassword'); // Authenticate with password from docker-compose.yml
+        $this->redis->connect(getenv('REDIS_HOST') ?: '127.0.0.1', getenv('REDIS_PORT') ?: 6379);
+        $password = getenv('REDIS_PASSWORD');
+        if ($password) {
+            $this->redis->auth($password);
+        }
     }
 
     public function findUserById($id) {
