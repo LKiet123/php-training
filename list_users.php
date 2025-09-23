@@ -2,8 +2,8 @@
 // Start the session
 session_start();
 
-require_once 'models/UserModelRedis.php';
-$userModel = new UserModelRedis();
+require_once 'models/UserModel.php';
+$userModel = new UserModel();
 
 $params = [];
 if (!empty($_GET['keyword'])) {
@@ -31,6 +31,8 @@ $users = $userModel->getUsers($params);
                     <tr>
                         <th scope="col">ID</th>
                         <th scope="col">Username</th>
+                        <th scope="col">Fullname</th>
+                        <th scope="col">Type</th>
                         <th scope="col">Actions</th>
                     </tr>
                 </thead>
@@ -40,6 +42,12 @@ $users = $userModel->getUsers($params);
                             <th scope="row"><?php echo $user['id']?></th>
                             <td>
                                 <?php echo $user['name']?>
+                            </td>
+                            <td>
+                                <?php echo $user['fullname']?>
+                            </td>
+                            <td>
+                                <?php echo $user['type']?>
                             </td>
                             <td>
                                 <a href="form_user.php?id=<?php echo $user['id'] ?>">

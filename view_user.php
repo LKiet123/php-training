@@ -1,6 +1,6 @@
 <?php
-require_once 'models/UserModelRedis.php';
-$userModel = new UserModelRedis();
+require_once 'models/UserModel.php';
+$userModel = new UserModel();
 
 $user = NULL; //Add new user
 $id = NULL;
@@ -36,14 +36,21 @@ if (!empty($_POST['submit'])) {
         <div class="alert alert-warning" role="alert">
             User profile
         </div>
-        <div class="form-group">
-            <label for="name">ID</label>
-            <span><?php if (!empty($user['id'])) echo $user['id'] ?></span>
-        </div>
-        <div class="form-group">
-            <label for="name">Name</label>
-            <span><?php if (!empty($user['name'])) echo $user['name'] ?></span>
-        </div>
+        <form method="POST">
+            <input type="hidden" name="id" value="<?php echo $id ?>">
+            <div class="form-group">
+                <label for="name">Name</label>
+                <span><?php if (!empty($user[0]['name'])) echo $user[0]['name'] ?></span>
+            </div>
+            <div class="form-group">
+                <label for="password">Fullname</label>
+                <span><?php if (!empty($user[0]['name'])) echo $user[0]['fullname'] ?></span>
+            </div>
+            <div class="form-group">
+                <label for="password">Email</label>
+                <span><?php if (!empty($user[0]['name'])) echo $user[0]['email'] ?></span>
+            </div>
+        </form>
     <?php } else { ?>
         <div class="alert alert-success" role="alert">
             User not found!

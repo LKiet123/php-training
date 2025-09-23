@@ -8,15 +8,9 @@ abstract class BaseModel {
     public function __construct() {
 
         if (!isset(self::$_connection)) {
-            $host = DB_HOST;
-            $user = DB_USER;
-            $password = DB_PASSWORD;
-            $database = DB_NAME;
-            $port = DB_PORT;
-
-            self::$_connection = mysqli_connect($host, $user, $password, $database, $port);
+            self::$_connection = mysqli_connect(DB_HOST, DB_USER, DB_PASSWORD, DB_NAME, DB_PORT);
             if (self::$_connection->connect_errno) {
-                printf("Connect failed: %s\n", self::$_connection->connect_error);
+                printf("Connect failed");
                 exit();
             }
         }

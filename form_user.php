@@ -1,8 +1,8 @@
 <?php
 // Start the session
 session_start();
-require_once 'models/UserModelRedis.php';
-$userModel = new UserModelRedis();
+require_once 'models/UserModel.php';
+$userModel = new UserModel();
 
 $user = NULL; //Add new user
 $_id = NULL;
@@ -20,9 +20,7 @@ if (!empty($_POST['submit'])) {
     } else {
         $userModel->insertUser($_POST);
     }
-    // Return JSON response for AJAX
-    echo json_encode(['success' => true]);
-    exit;
+    header('location: list_users.php');
 }
 
 ?>
@@ -59,47 +57,5 @@ if (!empty($_POST['submit'])) {
                 </div>
             <?php } ?>
     </div>
-    <script>
-        // Load data from localStorage on page load
-        window.addEventListener('load', function() {
-            const name = localStorage.getItem('userName');
-            const password = localStorage.getItem('userPassword');
-            if (name) document.querySelector('input[name="name"]').value = name;
-            if (password) document.querySelector('input[name="password"]').value = password;
-        });
-
-        // Save to localStorage on input change
-        document.addEventListener('DOMContentLoaded', function() {
-            const nameInput = document.querySelector('input[name="name"]');
-            const passwordInput = document.querySelector('input[name="password"]');
-
-            nameInput.addEventListener('input', function() {
-                localStorage.setItem('userName', this.value);
-            });
-
-            passwordInput.addEventListener('input', function() {
-                localStorage.setItem('userPassword', this.value);
-            });
-
-            // Sync to server (Redis) on form submit
-            document.querySelector('form').addEventListener('submit', function(e) {
-                e.preventDefault(); // Prevent default submit
-                const formData = new FormData(this);
-                fetch(window.location.href, {
-                    method: 'POST',
-                    body: formData
-                }).then(response => response.json())
-                .then(data => {
-                    if (data.success) {
-                        localStorage.removeItem('userName');
-                        localStorage.removeItem('userPassword');
-                        window.location.href = 'list_users.php'; // Redirect after success
-                    }
-                }).catch(error => {
-                    console.error('Error:', error);
-                });
-            });
-        });
-    </script>
 </body>
 </html>
